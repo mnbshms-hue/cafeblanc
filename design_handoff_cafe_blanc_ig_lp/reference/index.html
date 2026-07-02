@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>café Blanc｜島根県松江市のカフェ</title>
+<meta name="description" content="島根県松江市にある café Blanc（カフェ ブラン）。学園店・田和山店。最新情報はInstagramでお届けしています。" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Serif+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* monotone palette */
+    --bg:        #ffffff;
+    --bg-soft:   #f4f4f3;
+    --paper:     #ececeb;
+    --line:      #e2e2e0;
+    --line-d:    #c9c9c7;
+    --ink:       #1a1a1a;
+    --ink-mid:   #4a4a4a;
+    --ink-soft:  #7a7a78;
+    --cream:     #ffffff;
+    --shadow:    0 24px 48px -24px rgba(0, 0, 0, .18);
+
+    --serif-jp:  "Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", serif;
+    --serif-en:  "Cormorant Garamond", "Shippori Mincho", serif;
+    --body-jp:   "Noto Serif JP", "Shippori Mincho", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body-jp);
+    font-weight: 400;
+    line-height: 1.85;
+    letter-spacing: .04em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+  /* ---------- shared bits ---------- */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .eyebrow {
+    font-family: var(--serif-en);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: .35em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+  .h-jp {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.45;
+    letter-spacing: .12em;
+  }
+
+  /* ---------- placeholder image ---------- */
+  .ph {
+    position: relative;
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(45deg,
+        rgba(0, 0, 0, .05) 0 1px,
+        transparent 1px 14px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-mid);
+    font-family: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .ph::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(0, 0, 0, .18);
+    pointer-events: none;
+  }
+  .ph span {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, .9);
+    padding: 6px 12px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    max-width: 70%;
+  }
+
+  /* ===================================================== */
+  /* NAV                                                    */
+  /* ===================================================== */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 22px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  .nav.scrolled {
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(10px);
+    padding: 14px 36px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .06);
+  }
+  .nav-logo {
+    font-family: var(--serif-en);
+    font-size: 22px;
+    letter-spacing: .18em;
+    color: var(--ink);
+  }
+  .nav-logo i { font-style: italic; color: var(--ink); }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif-en);
+    font-size: 14px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 10px 18px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    transition: background .25s ease, color .25s ease;
+  }
+  .nav-cta:hover { background: var(--ink); color: #fff; }
+  .nav-cta svg { width: 14px; height: 14px; }
+
+  /* ===================================================== */
+  /* HERO                                                   */
+  /* ===================================================== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 120px 32px 80px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    filter: saturate(.95) brightness(1.02);
+  }
+  .hero-bg img {
+    filter: saturate(.55) brightness(1.02) contrast(.96);
+  }
+  .hero-bg::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg,
+        rgba(255, 255, 255, .55) 0%,
+        rgba(255, 255, 255, .2) 30%,
+        rgba(255, 255, 255, .3) 60%,
+        rgba(255, 255, 255, .9) 100%),
+      radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, .55), transparent 55%);
+    z-index: 1;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 880px;
+  }
+  .hero-eyebrow {
+    font-family: var(--serif-en);
+    font-size: 13px;
+    letter-spacing: .45em;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-title {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: clamp(36px, 5.4vw, 64px);
+    color: var(--ink);
+    line-height: 1.55;
+    letter-spacing: .16em;
+    margin-bottom: 36px;
+    text-wrap: balance;
+  }
+  .hero-sub {
+    font-family: var(--serif-jp);
+    font-size: 15px;
+    color: var(--ink-soft);
+    letter-spacing: .22em;
+    margin-bottom: 48px;
+    line-height: 2.2;
+  }
+  .hero-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--serif-en);
+    font-size: 12px;
+    letter-spacing: .35em;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+  }
+  .hero-meta .dot {
+    width: 3px; height: 3px;
+    background: var(--ink-soft);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif-en);
+    font-size: 11px;
+    letter-spacing: .35em;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+  }
+  .scroll-cue .line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--ink-mid), transparent);
+    animation: scrollPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(.4); transform-origin: top; opacity: .5; }
+    50%      { transform: scaleY(1);  transform-origin: top; opacity: 1; }
+  }
+
+  /* ===================================================== */
+  /* ABOUT                                                  */
+  /* ===================================================== */
+  .about {
+    position: relative;
+    padding: 140px 0 140px;
+    background: var(--bg);
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+  }
+  .about-visual .ph { position: absolute; inset: 0; }
+  .about-visual::before {
+    content: "";
+    position: absolute;
+    inset: -14px -14px 14px 14px;
+    border: 1px solid var(--line-d);
+    z-index: -1;
+  }
+  .about-tag {
+    position: absolute;
+    bottom: -22px;
+    right: -22px;
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 22px;
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: .2em;
+  }
+
+  .about-copy .eyebrow { margin-bottom: 24px; }
+  .about-copy h2 {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: 40px;
+    letter-spacing: .16em;
+    line-height: 1.5;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+  .about-copy h2 small {
+    display: block;
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: .25em;
+    color: var(--ink-soft);
+    margin-top: 12px;
+    font-weight: 400;
+  }
+  .about-copy p {
+    font-family: var(--body-jp);
+    font-size: 15px;
+    line-height: 2.2;
+    color: var(--ink-mid);
+    margin-bottom: 20px;
+    text-wrap: pretty;
+  }
+  .about-copy p.lead {
+    font-size: 17px;
+    color: var(--ink);
+    font-family: var(--serif-jp);
+  }
+  .about-mood {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-left: 1px solid var(--ink);
+    font-family: var(--serif-jp);
+    font-size: 14px;
+    line-height: 2.4;
+    color: var(--ink-mid);
+    letter-spacing: .1em;
+  }
+  .about-mood span {
+    display: block;
+  }
+
+  /* ===================================================== */
+  /* INSTAGRAM CTA BLOCK (monotone, words-first)            */
+  /* ===================================================== */
+  .ig-block {
+    position: relative;
+    padding: 160px 0 160px;
+    background: var(--bg-soft);
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ig-inner {
+    position: relative;
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .ig-eyebrow {
+    font-family: var(--serif-en);
+    font-size: 13px;
+    letter-spacing: .4em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .ig-title {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: clamp(28px, 3.6vw, 40px);
+    color: var(--ink);
+    letter-spacing: .18em;
+    margin-bottom: 36px;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+  .ig-lede {
+    font-family: var(--body-jp);
+    font-size: 15px;
+    color: var(--ink-mid);
+    line-height: 2.4;
+    max-width: 540px;
+    margin: 0 auto 56px;
+    text-wrap: pretty;
+  }
+
+  /* big follow CTA button */
+  .ig-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 44px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 0;
+    font-family: var(--serif-en);
+    font-size: 16px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    transition: background .25s ease, transform .25s ease;
+  }
+  .ig-cta:hover {
+    transform: translateY(-2px);
+    background: #000;
+  }
+  .ig-cta .ig-icon {
+    width: 22px; height: 22px;
+    display: grid; place-items: center;
+    color: #fff;
+  }
+  .ig-cta .ig-icon svg { width: 100%; height: 100%; }
+  .ig-handle {
+    margin-top: 22px;
+    font-family: var(--serif-en);
+    font-size: 14px;
+    letter-spacing: .3em;
+    color: var(--ink-mid);
+  }
+
+  /* ===================================================== */
+  /* STORES                                                 */
+  /* ===================================================== */
+  .stores {
+    padding: 140px 0 100px;
+    background: var(--bg);
+  }
+  .section-head {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .section-head .eyebrow { display: inline-block; margin-bottom: 22px; }
+  .section-head h2 {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: clamp(30px, 3.8vw, 42px);
+    letter-spacing: .2em;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .stores-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .store {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .store:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  .store-img {
+    aspect-ratio: 16 / 10;
+    position: relative;
+  }
+  .store-img .ph { position: absolute; inset: 0; }
+  .store-num {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: #fff;
+    color: var(--ink);
+    padding: 6px 14px;
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: .25em;
+    z-index: 3;
+  }
+  .store-body { padding: 36px 36px 36px; }
+  .store-name {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: .15em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .store-name-en {
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: .3em;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .store-divider {
+    height: 1px;
+    background: var(--line);
+    margin-bottom: 24px;
+  }
+  .store-info {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 12px 18px;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.85;
+  }
+  .store-info dt {
+    font-family: var(--serif-en);
+    font-size: 11px;
+    letter-spacing: .3em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    padding-top: 4px;
+  }
+  .store-info dd {
+    font-family: var(--body-jp);
+    color: var(--ink);
+  }
+  .store-info dd small {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    letter-spacing: .05em;
+  }
+  .store-actions {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-family: var(--serif-en);
+    font-size: 12px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    transition: background .2s ease, color .2s ease;
+  }
+  .btn-line:hover { background: var(--ink); color: #fff; }
+  .btn-line svg { width: 12px; height: 12px; }
+
+  /* shared hours strip */
+  .hours-strip {
+    margin: 80px auto 0;
+    max-width: 720px;
+    text-align: center;
+    padding: 28px 32px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .hours-strip .label {
+    font-family: var(--serif-en);
+    font-size: 12px;
+    letter-spacing: .4em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hours-strip .hours {
+    font-family: var(--serif-jp);
+    font-size: 22px;
+    letter-spacing: .15em;
+    color: var(--ink);
+  }
+  .hours-strip .note {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    letter-spacing: .1em;
+  }
+
+  /* ===================================================== */
+  /* FOOTER CTA                                             */
+  /* ===================================================== */
+  .footer-cta {
+    background: var(--ink);
+    color: #fff;
+    padding: 140px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-inner { position: relative; text-align: center; }
+  .footer-eyebrow {
+    font-family: var(--serif-en);
+    font-size: 13px;
+    letter-spacing: .4em;
+    color: rgba(255, 255, 255, .55);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .footer-cta h2 {
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(56px, 9vw, 110px);
+    color: #fff;
+    line-height: 1;
+    letter-spacing: .04em;
+    margin-bottom: 36px;
+  }
+  .footer-handle {
+    font-family: var(--serif-jp);
+    font-size: clamp(20px, 2.4vw, 28px);
+    letter-spacing: .22em;
+    color: rgba(255, 255, 255, .9);
+    margin-bottom: 20px;
+  }
+  .footer-handle .at {
+    color: rgba(255, 255, 255, .6);
+    font-family: var(--serif-en);
+    font-style: italic;
+  }
+  .footer-sub {
+    font-family: var(--body-jp);
+    font-size: 14px;
+    color: rgba(255, 255, 255, .6);
+    line-height: 2.2;
+    max-width: 520px;
+    margin: 0 auto 48px;
+  }
+  .footer-cta .ig-cta {
+    background: #fff;
+    color: var(--ink);
+    font-size: 18px;
+    padding: 24px 48px;
+  }
+  .footer-cta .ig-cta:hover {
+    background: #f0f0f0;
+    color: #000;
+  }
+
+  .footer-meta {
+    margin-top: 100px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: var(--serif-en);
+    font-size: 12px;
+    letter-spacing: .25em;
+    color: rgba(255, 255, 255, .45);
+    text-transform: uppercase;
+  }
+  .footer-meta .logo-mark {
+    font-size: 18px;
+    letter-spacing: .25em;
+    color: rgba(255, 255, 255, .85);
+  }
+  .footer-meta .logo-mark i { color: rgba(255, 255, 255, .65); font-style: italic; }
+
+  /* ===================================================== */
+  /* REVEAL ANIMATION                                       */
+  /* ===================================================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .08s; }
+  .reveal.d2 { transition-delay: .16s; }
+  .reveal.d3 { transition-delay: .24s; }
+  .reveal.d4 { transition-delay: .32s; }
+  .reveal.d5 { transition-delay: .4s; }
+  .reveal.d6 { transition-delay: .48s; }
+
+  /* ===================================================== */
+  /* RESPONSIVE                                             */
+  /* ===================================================== */
+  @media (max-width: 880px) {
+    .wrap { padding: 0 24px; }
+    .nav { padding: 16px 20px; }
+    .nav.scrolled { padding: 12px 20px; }
+    .nav-logo { font-size: 18px; }
+    .nav-cta { font-size: 12px; padding: 8px 14px; letter-spacing: .18em; }
+
+    .hero { padding: 110px 24px 80px; min-height: 92vh; }
+    .hero-title { font-size: 32px; letter-spacing: .1em; }
+    .hero-sub { font-size: 13px; line-height: 2; }
+    .hero-meta { font-size: 11px; letter-spacing: .22em; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    .about { padding: 90px 0 100px; }
+    .about-inner { grid-template-columns: 1fr; gap: 60px; }
+    .about-visual { max-width: 360px; margin: 0 auto; }
+    .about-copy h2 { font-size: 28px; }
+
+    .ig-block { padding: 100px 0 100px; }
+    .ig-title { font-size: 24px; letter-spacing: .12em; margin-bottom: 28px; }
+    .ig-lede { font-size: 14px; margin-bottom: 42px; }
+    .ig-cta { padding: 20px 32px; font-size: 14px; letter-spacing: .25em; }
+    .ig-cta .ig-icon { width: 20px; height: 20px; }
+
+    .stores { padding: 90px 0 70px; }
+    .section-head { margin-bottom: 50px; }
+    .section-head h2 { font-size: 26px; letter-spacing: .15em; }
+    .stores-grid { grid-template-columns: 1fr; gap: 28px; }
+    .store-body { padding: 26px 24px; }
+    .store-name { font-size: 24px; }
+    .store-info { grid-template-columns: 80px 1fr; font-size: 13px; }
+
+    .hours-strip { margin-top: 50px; padding: 22px 20px; }
+    .hours-strip .hours { font-size: 18px; }
+
+    .footer-cta { padding: 90px 0 40px; }
+    .footer-cta h2 { font-size: 64px; }
+    .footer-meta { font-size: 10px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo">café <i>Blanc</i></a>
+  <a class="nav-cta" href="https://www.instagram.com/cafeblanc_matsue/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+    Follow
+  </a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-bg">
+    <img src="assets/hero.jpg" alt="café Blanc 店内の様子 — 木のテーブルとコーヒー、奥にエスプレッソマシン" />
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow reveal">café Blanc — since Matsue</div>
+    <h1 class="hero-title reveal d1">
+      白の余白に、<br />
+      あなたの色を。
+    </h1>
+    <p class="hero-sub reveal d2">
+      島根県松江市から、ゆっくり流れる時間を。<br />
+      パスタとスイーツとドリンクを、夜まで。
+    </p>
+
+    <div class="hero-meta reveal d4">
+      <span>学園店</span>
+      <span class="dot"></span>
+      <span>田和山店</span>
+      <span class="dot"></span>
+      <span>11:30 — 21:30</span>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>scroll</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-inner">
+      <div class="about-visual reveal">
+        <div class="ph">
+          <span>店内の様子 — 落ち着いた灯り / テーブル席</span>
+        </div>
+        <div class="about-tag">est. café Blanc</div>
+      </div>
+
+      <div class="about-copy">
+        <div class="eyebrow reveal">about us</div>
+        <h2 class="reveal d1">
+          ブランとは
+          <small>— in french, it means "white"</small>
+        </h2>
+
+        <p class="lead reveal d3">
+          Blanc（ブラン）とは、<br />
+          フランス語で「白」という意味です。
+        </p>
+
+        <p class="reveal d3">
+          お客様お一人おひとりが、ご自分好みに当店をご利用いただけますように、良い意味で何色にも染まっていない存在でありたい。そんな思いで名付けました。
+        </p>
+
+        <p class="reveal d4">
+          定休日は設けず、午前 11:30 から夜 21:30 まで。営業中は時間帯に関わらず、全てのメニューをご注文いただけます。
+        </p>
+
+        <div class="about-mood reveal d5">
+          <span>ご友人と会話がはずむランチ</span>
+          <span>少し日常から離れ、ご自分一人の時間をゆっくり楽しむカフェ</span>
+          <span>大切な人とのお二人だけの時間</span>
+          <span>まだまだ話が尽きない深夜のカフェ‥‥</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM CTA (monotone, words + button) ============ -->
+<section class="ig-block" id="instagram">
+  <div class="wrap ig-inner">
+    <div class="ig-eyebrow reveal">follow us on instagram</div>
+    <h2 class="ig-title reveal d1">
+      日々の白を、<br />
+      Instagramでお届けしています。
+    </h2>
+    <p class="ig-lede reveal d2">
+      季節のスイーツ、新しいメニュー、店内のひととき。<br />
+      ブランの日常を、そのままお届けしています。
+    </p>
+
+    <a class="ig-cta reveal d3" href="https://www.instagram.com/cafeblanc_matsue/" target="_blank" rel="noopener">
+      <span class="ig-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      Follow on Instagram
+    </a>
+    <div class="ig-handle reveal d4">@cafeblanc_matsue</div>
+  </div>
+</section>
+
+<!-- ============ STORES ============ -->
+<section class="stores" id="stores">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow reveal">our shops</div>
+      <h2 class="reveal d1">松江市内に二店舗</h2>
+    </div>
+
+    <div class="stores-grid">
+      <!-- 学園店 -->
+      <article class="store reveal">
+        <div class="store-img">
+          <div class="store-num">No. 01</div>
+          <div class="ph"><span>学園店 外観 / 内観</span></div>
+        </div>
+        <div class="store-body">
+          <div class="store-name">学園店</div>
+          <div class="store-name-en">Gakuen Branch</div>
+          <div class="store-divider"></div>
+
+          <dl class="store-info">
+            <dt>Address</dt>
+            <dd>松江市学園2丁目31-8</dd>
+
+            <dt>Tel</dt>
+            <dd>0852-28-8064</dd>
+
+            <dt>Hours</dt>
+            <dd>11:30 — 21:30<small>L.O. 21:00 / 定休日なし</small></dd>
+
+            <dt>Seats</dt>
+            <dd>31席<small>全席禁煙</small></dd>
+
+            <dt>Parking</dt>
+            <dd>11台</dd>
+          </dl>
+
+          <div class="store-actions">
+            <a class="btn-line" href="https://goo.gl/maps/UOzLe" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Google Map
+            </a>
+            <a class="btn-line" href="tel:0852288064">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.32 1.9.6 2.81a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.28 1.85.48 2.81.6A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 田和山店 -->
+      <article class="store reveal d2">
+        <div class="store-img">
+          <div class="store-num">No. 02</div>
+          <div class="ph"><span>田和山店 外観 / 内観</span></div>
+        </div>
+        <div class="store-body">
+          <div class="store-name">田和山店</div>
+          <div class="store-name-en">Tawayama Branch</div>
+          <div class="store-divider"></div>
+
+          <dl class="store-info">
+            <dt>Address</dt>
+            <dd>松江市乃白町字薬師前20-2<small>※カーナビや一部地図アプリでは正しく表示されない場合があります。Googleマップで「松江カフェブラン田和山店」とご検索ください。</small></dd>
+
+            <dt>Tel</dt>
+            <dd>0852-67-6200</dd>
+
+            <dt>Hours</dt>
+            <dd>11:30 — 21:30<small>L.O. 21:00 / 定休日なし</small></dd>
+
+            <dt>Seats</dt>
+            <dd>40席<small>全席禁煙</small></dd>
+
+            <dt>Parking</dt>
+            <dd>共有130台</dd>
+          </dl>
+
+          <div class="store-actions">
+            <a class="btn-line" href="https://goo.gl/maps/QdPE2" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Google Map
+            </a>
+            <a class="btn-line" href="tel:0852676200">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.32 1.9.6 2.81a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.28 1.85.48 2.81.6A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="hours-strip reveal">
+      <div class="label">opening hours</div>
+      <div class="hours">11:30 — 21:30</div>
+      <div class="note">L.O. 21:00 / 両店とも定休日はございません</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER CTA ============ -->
+<footer class="footer-cta" id="follow">
+  <div class="wrap footer-inner">
+    <div class="footer-eyebrow reveal">let's stay in touch</div>
+    <h2 class="reveal d1">Follow us.</h2>
+    <div class="footer-handle reveal d2"><span class="at">@</span>cafeblanc_matsue</div>
+    <p class="footer-sub reveal d3">
+      毎日の暮らしの中に「ブランに行く」という時間を。<br />
+      最新情報はぜひInstagramでチェックしてください。
+    </p>
+
+    <a class="ig-cta reveal d4" href="https://www.instagram.com/cafeblanc_matsue/" target="_blank" rel="noopener">
+      <span class="ig-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      Follow on Instagram
+    </a>
+
+    <div class="footer-meta">
+      <div class="logo-mark">café <i>Blanc</i></div>
+      <div>© café Blanc — Matsue, Shimane</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 30) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // reveal on view
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
